@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  server:
+    build: ./server
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - GEMINI_API_URL=${GEMINI_API_URL}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3000/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mcp-server:
+    build: ./mcp-server
+    ports:
+      - "8004:8004"
+    environment:
+      - PORT=8004
+      - GEMINI_API_URL=${GEMINI_API_URL}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+      - REDIS_URL=${REDIS_URL}
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8004/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  forensic-bot:
+    build: ./forensic-bot
+    ports:
+      - "8005:8005"
+    environment:
+      - PORT=8005
+      - GEMINI_API_URL=${GEMINI_API_URL}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GEMINI_MODEL=${GEMINI_MODEL:-gemini-1.5-flash}
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:8005/health" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  blocker-service:
+    build: ./blocker-service
+    ports:
+      - "8006:8006"
+    environment:
+      - PORT=8006
+      - SERVICE_TOKEN=${SERVICE_TOKEN}
+
+  client:
+    build: ./client
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_SERVER_URL=http://localhost:3000
+      - VITE_MCP_URL=http://localhost:8004
+      - VITE_FORENSIC_URL=http://localhost:8005
+      - VITE_BLOCKER_URL=http://localhost:8006

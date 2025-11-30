@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        /* Light SOC dashboard background similar to the reference screenshots */
+        @apply bg-background text-secondary-900 font-sans antialiased;
+    }
+}
+
+@layer components {
+    .card-panel {
+        /* White card with soft shadow and subtle border */
+        @apply bg-surface rounded-xl shadow-card border border-secondary-200;
+    }
+
+    .btn-primary {
+        @apply bg-primary-500 hover:bg-primary-600 text-white font-medium px-4 py-2 rounded-lg transition-colors shadow-soft;
+    }
+
+    .btn-secondary {
+        @apply bg-white hover:bg-secondary-50 text-secondary-700 border border-secondary-200 font-medium px-4 py-2 rounded-lg transition-colors shadow-soft;
+    }
+}
+
+/* Light "glass" panels used for tables and chat sidebars */
+.glass-panel {
+    @apply bg-white/90 backdrop-blur-sm border border-secondary-200 shadow-card;
+}
+
+/* Generic input style for login / forms; keep slightly stronger contrast */
+.cyber-input {
+    @apply bg-white border border-secondary-200 rounded-lg px-4 py-2 text-secondary-900 placeholder-secondary-400 focus:ring-2 focus:ring-primary-500 focus:border-transparent transition-all outline-none;
+}
+
+.cyber-button {
+    @apply px-4 py-2 rounded-lg font-medium transition-all duration-200 active:scale-95;
+}

@@ -1,0 +1,15 @@
+{
+    "app_title": "CRON-X Dashboard",
+    "login_title": "Sign in to CRON-X",
+    "dashboard": "Dashboard",
+    "alerts": "Alerts",
+    "sessions": "Sessions",
+    "chatbots": "Chatbots",
+    "audit_log": "Audit Log",
+    "settings": "Settings",
+    "logout": "Logout",
+    "kpi_alerts_24h": "Alerts (24h)",
+    "kpi_active_blocks": "Active Blocks",
+    "kpi_pending_unblocks": "Pending Unblocks",
+    "kpi_active_sessions": "Active Sessions"
+}
